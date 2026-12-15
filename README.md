@@ -48,9 +48,9 @@ Indonesian is the default. The **EN** / **ID** control at the top right switches
 
 ## Membaca animasi / Reading the animations
 
-Tombol **Putar / Play** memajukan langkah. **Langkah / Step** maju satu tahap. **Acak / Shuffle** membuat masukan baru. **Ulangi / Replay** kembali ke awal. Saat merge sort menggabungkan, baris atas adalah potongan sumber dan baris bawah adalah hasil yang sedang ditulis, supaya nilai yang belum diambil tidak hilang dari gambar.
+Tombol **Putar / Play** memajukan langkah. **Langkah / Step** maju satu tahap. **Acak / Shuffle** membuat masukan baru. **Ulangi / Replay** kembali ke awal. Kalimat di bawah gambar menjelaskan apa yang sedang terlihat, tanpa indeks atau simbol. Satu kalimat tetap di bawah legenda warna, “Cara membaca”, supaya gambarnya bisa dibaca sebelum animasi dijalankan. Saat merge sort menggabungkan, baris atas adalah potongan sumber dan baris bawah adalah hasil yang sedang ditulis.
 
-**Play** advances the steps. **Step** moves one stage. **Shuffle** builds a new input. **Replay** returns to the start. While merge sort is merging, the top row is the source run and the bottom row is the output being written, so values that have not been taken yet stay visible.
+**Play** advances the steps. **Step** moves one stage. **Shuffle** builds a new input. **Replay** returns to the start. The sentence under the picture says what is on screen, without indices or symbols. A standing “How to read it” line under the color legend explains the picture before the animation runs. While merge sort is merging, the top row is the source and the bottom row is the result being written.
 
 ## Membaca grafik / Reading the charts
 
