@@ -15,7 +15,7 @@
       "viz.hull.divide": "Divide. Hitung selubung untuk {n} titik di daerah ini.",
       "viz.hull.base": "Conquer. Basis: selubung {n} titik dihitung langsung.",
       "viz.hull.merge": "Combine. Garis singgung atas dan bawah menyambung hull kiri ({ln} titik) dan hull kanan ({rn} titik).",
-      "viz.hull.done": "Selesai. Selubung cembung punya {h} titik dari {n} titik masukan.",
+      "viz.hull.done": "Selesai. Convex hull punya {h} titik dari {n} titik masukan.",
       "viz.closest.divide": "Divide. {n} titik diurutkan menurut x, lalu dipisah pada garis tengah.",
       "viz.closest.base": "Conquer. Basis, paling banyak 3 titik: semua pasangan diperiksa. Jarak {d}.",
       "viz.closest.strip": "Combine. δ = {d}. Hanya {s} titik di dalam pita yang bisa lebih dekat dari δ.",
