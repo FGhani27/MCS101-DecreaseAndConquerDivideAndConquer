@@ -1,8 +1,8 @@
-# Divide and Conquer / Bagi dan Taklukkan
+# Divide and Conquer dan Decrease and Conquer
 
-Halaman statis untuk mempelajari **divide and conquer** (bagi dan taklukkan) dan **decrease and conquer** (kurangi dan taklukkan): definisi, langkah, penerapan, perbedaan pola rekursi, dan grafik waktu dari simulasi yang benar-benar dijalankan di peramban.
+Halaman statis untuk mempelajari **Divide and Conquer** dan **Decrease and Conquer**: definisi, langkah, penerapan, studi kasus, perbedaan pola rekursi, dan grafik waktu dari simulasi yang benar-benar dijalankan di peramban. Kedua nama strategi itu tidak diterjemahkan.
 
-A static page for studying **divide and conquer** and **decrease and conquer**: definitions, steps, applications, the difference in recursion pattern, and timing charts from simulations that really run in the browser.
+A static page for studying **Divide and Conquer** and **Decrease and Conquer**: definitions, steps, applications, case studies, the difference in recursion pattern, and timing charts from simulations that really run in the browser. Those two strategy names stay in English.
 
 ## Cara membuka / How to open
 
@@ -18,12 +18,12 @@ Indonesian is the default. The **EN** / **ID** control at the top right switches
 
 1. **Definisi.** Subpersoalan saling bebas, relasi `T(n) = aT(n/b) + f(n)` dengan `a ≥ 2`, dan bentuk Master Theorem yang dipakai di halaman ini.
 2. **Tiga langkah.** Divide, conquer, combine.
-3. **Empat penerapan**, masing-masing dengan animasi langkah:
+3. **Empat penerapan Divide and Conquer**, masing-masing dengan animasi langkah dan studi kasus:
    - Merge sort — `T(n) = 2T(n/2) + Θ(n) = Θ(n log n)`
    - Convex hull (selubung cembung) — dua hull digabung lewat garis singgung atas dan bawah, total `Θ(n log n)`
    - Minimum dan maksimum — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, dan untuk `n = 2^k` tepat `3n/2 − 2` perbandingan
    - Closest pair (pasangan terdekat) — `T(n) = 2T(n/2) + O(n) = Θ(n log n)` setelah titik terurut
-4. **Decrease and Conquer.** Definisi, dua tahap (**decrease** lalu **conquer**), dan tiga varian dengan animasi:
+4. **Decrease and Conquer.** Definisi, dua tahap (**decrease** lalu **conquer**), dan tiga varian dengan animasi. Binary search dan Euclid punya studi kasus:
    - Decrease by a constant — insertion sort, `T(n) = T(n−1) + Θ(n) = Θ(n²)` pada kasus terburuk
    - Decrease by a constant factor — binary search, `T(n) = T(n/2) + Θ(1) = Θ(log n)`; perpangkatan `x^n = (x^(⌊n/2⌋))^2` adalah contoh yang sama
    - Decrease by a variable size — Euclid, `gcd(a, b) = gcd(b, a mod b)`
@@ -33,12 +33,12 @@ Indonesian is the default. The **EN** / **ID** control at the top right switches
 
 1. **Definition.** Independent subproblems, the recurrence `T(n) = aT(n/b) + f(n)` with `a ≥ 2`, and the Master Theorem cases used on the page.
 2. **Three steps.** Divide, conquer, combine.
-3. **Four applications**, each with a step animation:
+3. **Four Divide and Conquer applications**, each with a step animation and a case study:
    - Merge sort — `T(n) = 2T(n/2) + Θ(n) = Θ(n log n)`
    - Convex hull — two hulls joined by an upper and a lower tangent, `Θ(n log n)` overall
    - Minimum and maximum — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, and exactly `3n/2 − 2` comparisons when `n = 2^k`
    - Closest pair — `T(n) = 2T(n/2) + O(n) = Θ(n log n)` after the points are ordered
-4. **Decrease and conquer.** The definition, the two stages (**decrease**, then **conquer**), and three variants with animations:
+4. **Decrease and Conquer.** The definition, the two stages (**decrease**, then **conquer**), and three variants with animations. Binary search and Euclid include a case study:
    - Decrease by a constant — insertion sort, `T(n) = T(n−1) + Θ(n) = Θ(n²)` in the worst case
    - Decrease by a constant factor — binary search, `T(n) = T(n/2) + Θ(1) = Θ(log n)`; exponentiation `x^n = (x^(⌊n/2⌋))^2` is the same pattern
    - Decrease by a variable size — Euclid, `gcd(a, b) = gcd(b, a mod b)`
@@ -96,15 +96,15 @@ js/app.js           tema, bahasa, wizard
 favicon.svg
 ```
 
-Algoritma di `js/algorithms.js` dipakai bersama oleh animasi dan laboratorium. Hull bagi-dan-taklukkan dicek terhadap monotone chain, closest pair terhadap pemeriksaan semua pasangan, dan min–max terhadap rumus `3n/2 − 2` pada ukuran pangkat dua.
+Algoritma di `js/algorithms.js` dipakai bersama oleh animasi dan laboratorium. Hull Divide and Conquer dicek terhadap monotone chain, closest pair terhadap pemeriksaan semua pasangan, dan min–max terhadap rumus `3n/2 − 2` pada ukuran pangkat dua.
 
 The routines in `js/algorithms.js` are shared by the animations and the laboratory. The divide-and-conquer hull was checked against a monotone chain, closest pair against the all-pairs search, and min–max against `3n/2 − 2` on powers of two.
 
 ## Referensi yang mendasari pola ini / Where the patterns come from
 
 - Merge sort, pasangan terdekat, dan Master Theorem: bentuk standar di buku algoritma seperti CLRS.
-- Selubung cembung bagi-dan-taklukkan: Preparata & Hong, menggabungkan dua hull dengan garis singgung.
-- Taksonomi decrease and conquer (berkurang tetap, berkurang dengan faktor, ukuran variabel): Anany Levitin.
+- Convex hull Divide and Conquer: Preparata & Hong, menggabungkan dua hull dengan garis singgung.
+- Taksonomi Decrease and Conquer (berkurang tetap, berkurang dengan faktor, ukuran variabel): Anany Levitin.
 
 - Merge sort, closest pair, and the Master Theorem: the standard forms in algorithm textbooks such as CLRS.
 - Divide-and-conquer convex hull: Preparata & Hong, merging two hulls by tangents.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Divide and Conquer — Bagi dan Taklukkan</title>
+  <title>Divide and Conquer dan Decrease and Conquer</title>
   <meta name="description" content="Animasi dan simulasi waktu untuk Divide and Conquer: pengurutan, convex hull, minimum-maksimum, dan closest pair, dibanding Decrease and Conquer.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
@@ -34,17 +34,14 @@
         <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
         <span>
           <strong>Divide &amp; Conquer</strong>
-          <small>
-            <span data-lang="id">Bagi dan taklukkan</span>
-            <span data-lang="en">Algorithm studio</span>
-          </small>
+          <small>Decrease and Conquer</small>
         </span>
       </a>
       <nav class="nav" aria-label="Bagian">
         <a href="#definisi"><span data-lang="id">Definisi</span><span data-lang="en">Definition</span></a>
         <a href="#langkah"><span data-lang="id">Langkah</span><span data-lang="en">Steps</span></a>
         <a href="#penerapan"><span data-lang="id">Penerapan</span><span data-lang="en">Applications</span></a>
-        <a href="#decrease"><span data-lang="id">Kurangi</span><span data-lang="en">Decrease</span></a>
+        <a href="#decrease">Decrease</a>
         <a href="#pola"><span data-lang="id">Pola</span><span data-lang="en">Patterns</span></a>
         <a href="#strategi"><span data-lang="id">Strategi</span><span data-lang="en">Strategy</span></a>
         <a href="#laboratorium"><span data-lang="id">Waktu</span><span data-lang="en">Timing</span></a>
@@ -71,8 +68,8 @@
           <span data-lang="en">Divide, solve, combine.</span>
         </h1>
         <p class="lede">
-          <span data-lang="id">Divide and Conquer memecah persoalan menjadi beberapa bagian yang saling bebas, lalu menggabungkan jawabannya. Decrease and Conquer hanya menyisakan satu bagian yang lebih kecil. Halaman ini menjelaskan keduanya: empat penerapan bagi-dan-taklukkan, dua tahap kurangi-dan-taklukkan, serta tiga varian penyusutannya.</span>
-          <span data-lang="en">Divide and conquer splits a problem into several independent pieces, then combines the answers. Decrease and conquer leaves only one smaller piece. This page explains both: four divide-and-conquer applications, the two decrease-and-conquer stages, and its three ways of shrinking a problem.</span>
+          <span data-lang="id">Divide and Conquer memecah persoalan menjadi beberapa bagian yang saling bebas, lalu menggabungkan jawabannya. Decrease and Conquer hanya menyisakan satu bagian yang lebih kecil. Halaman ini menjelaskan keduanya: empat penerapan Divide and Conquer, dua tahap Decrease and Conquer, serta tiga varian penyusutannya. Setiap algoritma disertai studi kasus dengan angka yang bisa diikuti.</span>
+          <span data-lang="en">Divide and Conquer splits a problem into several independent pieces, then combines the answers. Decrease and Conquer leaves only one smaller piece. This page explains both: four Divide and Conquer applications, the two Decrease and Conquer stages, and three ways of shrinking a problem. Each algorithm includes a case study with numbers you can follow.</span>
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#definisi">
@@ -125,13 +122,13 @@
           <span data-lang="en">Definition</span>
         </h2>
         <div class="prose" data-lang="id">
-          <p>Algoritma <strong>divide and conquer</strong> menyelesaikan masukan berukuran n dengan menghasilkan beberapa subpersoalan yang <em>saling bebas</em>. Hasil salah satu tidak dibutuhkan untuk menyelesaikan yang lain. Jumlah subpersoalan biasanya a ≥ 2, dan tiap bagian berukuran kira-kira n/b.</p>
+          <p>Pekerjaan besar dipecah menjadi beberapa pekerjaan kecil yang bisa dikerjakan terpisah, lalu hasilnya disatukan. Itulah <strong>Divide and Conquer</strong>. Bagian-bagian itu saling bebas: jawaban yang satu tidak dibutuhkan untuk menyelesaikan yang lain. Biasanya ada a ≥ 2 bagian, masing-masing berukuran kira-kira n/b.</p>
           <p>Biaya di luar panggilan rekursif — memecah masukan dan menggabungkan jawaban — ditulis f(n). Dengan basis T(1) = Θ(1), relasi yang khas adalah:</p>
           <p class="formula">T(n) = a T(n/b) + f(n), &nbsp; a ≥ 2</p>
           <p>Jika f(n) = Θ(n<sup>d</sup>), Master Theorem membandingkan d dengan log<sub>b</sub> a. Bila keduanya sama, seperti merge sort (a = 2, b = 2, d = 1), solusinya Θ(n<sup>d</sup> log n). Bila d lebih kecil, seperti minimum–maksimum yang menggabungkan dalam Θ(1), solusinya Θ(n<sup>log<sub>b</sub> a</sup>), yaitu Θ(n).</p>
         </div>
         <div class="prose" data-lang="en">
-          <p>A <strong>divide-and-conquer</strong> algorithm solves an input of size n by producing subproblems that are <em>independent</em>: the result of one is not required to solve another. There are usually a ≥ 2 subproblems, each of size about n/b.</p>
+          <p>A large job is split into smaller jobs that can be finished separately, then the results are put back together. That is <strong>Divide and Conquer</strong>. The pieces are independent: one answer is not required to solve another. There are usually a ≥ 2 pieces, each of size about n/b.</p>
           <p>The work outside the recursive calls — splitting the input and combining the answers — is f(n). With the base T(1) = Θ(1), the typical recurrence is:</p>
           <p class="formula">T(n) = a T(n/b) + f(n), &nbsp; a ≥ 2</p>
           <p>When f(n) = Θ(n<sup>d</sup>), the Master Theorem compares d with log<sub>b</sub> a. If they are equal, as in merge sort (a = 2, b = 2, d = 1), the solution is Θ(n<sup>d</sup> log n). If d is smaller, as in minimum–maximum where the combine step is Θ(1), the solution is Θ(n<sup>log<sub>b</sub> a</sup>), that is Θ(n).</p>
@@ -208,25 +205,35 @@
               <span data-lang="en">Sorting: merge sort</span>
             </h2>
             <div data-lang="id">
-              <p>Merge sort mengurutkan n elemen dengan dua subpersoalan berukuran n/2. Bagian kiri dan kanan diurutkan sendiri-sendiri, lalu digabung seperti menyatukan dua tumpukan kartu yang sudah terurut: selalu ambil yang lebih kecil di depan.</p>
+              <p>Bayangkan mengurutkan tumpukan kartu. Merge sort membelah tumpukan menjadi dua, mengurutkan kiri dan kanan sendiri-sendiri, lalu menggabungkannya. Dari depan kedua tumpukan, selalu ambil kartu yang lebih kecil.</p>
               <ol>
                 <li><strong>Divide.</strong> Belah array pada indeks tengah.</li>
                 <li><strong>Conquer.</strong> Urutkan kedua belahan secara rekursif. Satu elemen sudah terurut.</li>
                 <li><strong>Combine.</strong> Gabungkan dua run terurut dalam Θ(n).</li>
               </ol>
               <p class="formula">T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</p>
-              <p>Quicksort juga divide and conquer, tetapi ukuran bagian bergantung pada pivot sehingga kasus terburuknya tidak seimbang. Merge sort dipilih di animasi ini karena setiap belahan sama besar dan langkah gabungnya terlihat.</p>
+              <p>Quicksort juga Divide and Conquer, tetapi ukuran bagian bergantung pada pivot sehingga kasus terburuknya tidak seimbang. Merge sort dipilih di animasi ini karena setiap belahan sama besar dan langkah gabungnya terlihat.</p>
             </div>
             <div data-lang="en">
-              <p>Merge sort orders n elements with two subproblems of size n/2. The left and right halves are sorted independently, then merged the way two sorted piles of cards are merged: always take the smaller front card.</p>
+              <p>Think of sorting a pile of cards. Merge sort splits the pile in two, sorts the left and the right on their own, then merges them. From the front of the two piles, always take the smaller card.</p>
               <ol>
                 <li><strong>Divide.</strong> Split the array at the middle index.</li>
                 <li><strong>Conquer.</strong> Sort both halves recursively. One element is already sorted.</li>
                 <li><strong>Combine.</strong> Merge the two sorted runs in Θ(n).</li>
               </ol>
               <p class="formula">T(n) = 2T(n/2) + Θ(n) = Θ(n log n)</p>
-              <p>Quicksort is divide and conquer as well, but the piece sizes depend on the pivot, so its worst case is unbalanced. The animation uses merge sort because every split is even and the merge is visible.</p>
+              <p>Quicksort is Divide and Conquer as well, but the piece sizes depend on the pivot, so its worst case is unbalanced. The animation uses merge sort because every split is even and the merge is visible.</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Mengurutkan nilai ujian</span><span data-lang="en">Sorting exam scores</span></h3>
+              <p data-lang="id">Seorang guru ingin mengurutkan nilai 8 siswa dari yang terkecil: 72, 45, 90, 38, 61, 55, 83, 27. Membandingkan angka secara acak mudah terlewat, dan makin lama kalau siswanya ratusan.</p>
+              <p data-lang="en">A teacher wants eight scores in order, smallest first: 72, 45, 90, 38, 61, 55, 83, 27. Comparing them with no plan is easy to get wrong, and it gets slow when the class has hundreds of students.</p>
+              <div class="walk" data-lang="id">Bagi: [72, 45, 90, 38] dan [61, 55, 83, 27]<br>Kiri selesai: 38, 45, 72, 90<br>Kanan selesai: 27, 55, 61, 83<br>Gabungkan: 27, 38, 45, 55, 61, 72, 83, 90</div>
+              <div class="walk" data-lang="en">Split: [72, 45, 90, 38] and [61, 55, 83, 27]<br>Left done: 38, 45, 72, 90<br>Right done: 27, 55, 61, 83<br>Merge: 27, 38, 45, 55, 61, 72, 83, 90</div>
+              <p data-lang="id">Ini Divide and Conquer karena dua bagian dikerjakan sendiri-sendiri, baru digabung. Hal yang sama terjadi saat dua rak buku yang sudah urut abjad disatukan: selalu ambil judul yang lebih awal.</p>
+              <p data-lang="en">This is Divide and Conquer because the two pieces are solved on their own, then combined. The same thing happens when two alphabetized bookshelves are merged: always take the title that comes first.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="sort">
             <div class="stage-bar">
@@ -277,7 +284,7 @@
               <span data-lang="en">Convex hull</span>
             </h2>
             <div data-lang="id">
-              <p>Convex hull adalah poligon cembung terkecil yang memuat semua titik. Algoritma bagi-dan-taklukkan menghitungnya setelah titik diurutkan menurut x.</p>
+              <p>Convex hull adalah pagar terluar yang mengurung semua titik, seperti karet gelang yang direntangkan mengelilingi paku. Pagar itu tidak melekuk ke dalam. Algoritma Divide and Conquer menghitungnya setelah titik diurutkan dari kiri ke kanan.</p>
               <ol>
                 <li><strong>Divide.</strong> Pisahkan himpunan terurut menjadi belahan kiri dan kanan.</li>
                 <li><strong>Conquer.</strong> Hitung hull tiap belahan. Tiga titik atau kurang diselesaikan langsung.</li>
@@ -287,7 +294,7 @@
               <p>Pengurutan awal juga Θ(n log n), jadi tidak mengubah kelas kompleksitas. Garis merah putus-putus pada animasi adalah kedua garis singgung. Hull kiri berwarna teal, hull kanan berwarna biru.</p>
             </div>
             <div data-lang="en">
-              <p>The convex hull is the smallest convex polygon that contains every point. The divide-and-conquer algorithm computes it after the points are sorted by x.</p>
+              <p>A convex hull is the outer fence around every point, like a rubber band stretched around nails. The fence does not bend inward. The Divide and Conquer algorithm computes it after the points are ordered from left to right.</p>
               <ol>
                 <li><strong>Divide.</strong> Split the sorted set into a left half and a right half.</li>
                 <li><strong>Conquer.</strong> Compute the hull of each half. Three points or fewer are solved directly.</li>
@@ -296,6 +303,16 @@
               <p class="formula">T(n) = 2T(n/2) + O(n) = Θ(n log n)</p>
               <p>The initial sort is also Θ(n log n), so it does not change the complexity class. The dashed coral segments in the animation are the two tangents. The left hull is teal and the right hull is blue.</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Pagar keliling lahan</span><span data-lang="en">A fence around a field</span></h3>
+              <p data-lang="id">Seorang petani memasang 7 tiang dan ingin pagar terpendek yang mengurung semuanya, tanpa lekukan ke dalam. Koordinat tiang, dalam meter: A(0, 0), B(1, 4), C(3, 2), D(5, 5), E(7, 1), F(4, 0), G(3, 3).</p>
+              <p data-lang="en">A farmer sets 7 posts and wants the shortest fence that encloses all of them, with no inward dents. The posts, in meters: A(0, 0), B(1, 4), C(3, 2), D(5, 5), E(7, 1), F(4, 0), G(3, 3).</p>
+              <div class="walk" data-lang="id">Sudut pagar: A → F → E → D → B → kembali ke A<br>Berada di dalam, bukan sudut pagar: C dan G</div>
+              <div class="walk" data-lang="en">Fence corners: A → F → E → D → B → back to A<br>Inside, not a corner: C and G</div>
+              <p data-lang="id">C dan G berdiri di tengah lahan, jadi pagar tidak perlu berbelok ke sana. Divide and Conquer membagi tiang menjadi kelompok kiri dan kanan, menghitung pagar masing-masing, lalu menyambungnya dengan satu garis di atas dan satu garis di bawah. Pertanyaan yang sama muncul saat jalur drone harus mengurung semua gudang.</p>
+              <p data-lang="en">C and G stand in the middle of the field, so the fence does not detour to them. Divide and Conquer splits the posts into a left group and a right group, builds each fence, then joins them with one line above and one line below. The same question comes up when a drone route has to enclose every warehouse.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="hull">
             <div class="stage-bar">
@@ -346,7 +363,7 @@
               <span data-lang="en">Minimum and maximum</span>
             </h2>
             <div data-lang="id">
-              <p>Mencari nilai terkecil saja cukup dengan n − 1 perbandingan. Mencari minimum <em>dan</em> maksimum sekaligus bisa lebih hemat daripada dua pemindaian terpisah.</p>
+              <p>Kalau yang dicari hanya angka terkecil, cukup bandingkan satu per satu. Kalau angka terkecil dan terbesar dicari bersama, Divide and Conquer memecah daftar lalu membandingkan hasil kedua bagian. Cara ini lebih hemat perbandingan daripada memeriksa daftar dua kali.</p>
               <ol>
                 <li><strong>Divide.</strong> Belah rentang indeks menjadi dua.</li>
                 <li><strong>Conquer.</strong> Satu elemen adalah min sekaligus max. Dua elemen butuh satu perbandingan.</li>
@@ -356,7 +373,7 @@
               <p>Untuk n = 2<sup>k</sup> jumlah perbandingannya tepat 3n/2 − 2. Pemindaian kiri-ke-kanan pada data menaik memakai 2n − 2 perbandingan, karena hampir setiap elemen gagal memperbarui minimum lalu masih dicek terhadap maksimum. Untuk n = 8, angkanya 10 lawan 14. Batang di bawah kartu menunjukkan selisih itu pada array yang sedang dianimasikan.</p>
             </div>
             <div data-lang="en">
-              <p>Finding only the minimum takes n − 1 comparisons. Finding the minimum <em>and</em> the maximum together can cost less than two separate scans.</p>
+              <p>Finding only the smallest number is a single pass of comparisons. Finding the smallest and the largest together is where Divide and Conquer helps: split the list, then compare the two results. That uses fewer comparisons than scanning the list twice.</p>
               <ol>
                 <li><strong>Divide.</strong> Split the index range in half.</li>
                 <li><strong>Conquer.</strong> One element is both min and max. Two elements take one comparison.</li>
@@ -365,6 +382,16 @@
               <p class="formula">T(n) = 2T(n/2) + Θ(1) = Θ(n)</p>
               <p>When n = 2<sup>k</sup> the comparison count is exactly 3n/2 − 2. A left-to-right scan of ascending data uses 2n − 2 comparisons, because almost every element fails the minimum test and is then checked against the maximum. For n = 8 the counts are 10 versus 14. The bars under the cards show that gap on the array being animated.</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Suhu paling dingin dan paling panas</span><span data-lang="en">The coldest and hottest readings</span></h3>
+              <p data-lang="id">Stasiun cuaca mencatat 8 suhu dalam °C: 29, 31, 27, 33, 26, 30, 28, 24. Petugas butuh dua angka: yang paling dingin dan yang paling panas. Melihat daftar dua kali berarti hampir setiap suhu dicek dua kali.</p>
+              <p data-lang="en">A weather station logs 8 temperatures in °C: 29, 31, 27, 33, 26, 30, 28, 24. The operator needs two numbers, the coldest and the hottest. Reading the list twice means almost every temperature is checked twice.</p>
+              <div class="walk" data-lang="id">Kiri 29, 31, 27, 33 → terkecil 27, terbesar 33<br>Kanan 26, 30, 28, 24 → terkecil 24, terbesar 30<br>Gabungkan: min(27, 24) = 24 dan max(33, 30) = 33</div>
+              <div class="walk" data-lang="en">Left 29, 31, 27, 33 → smallest 27, largest 33<br>Right 26, 30, 28, 24 → smallest 24, largest 30<br>Combine: min(27, 24) = 24 and max(33, 30) = 33</div>
+              <p data-lang="id">Untuk 8 angka, cara ini selalu memakai 10 perbandingan. Satu lintasan pada data yang sudah urut naik bisa memakai 14. Contoh lain: harga saham terendah dan tertinggi dalam sehari, atau nilai ujian terkecil dan terbesar di satu kelas.</p>
+              <p data-lang="en">For 8 numbers this always takes 10 comparisons. One pass over data that is already increasing can take 14. The same pair of questions shows up in a day’s lowest and highest stock price, or in the lowest and highest score in a class.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="minmax">
             <div class="stage-bar">
@@ -413,7 +440,7 @@
               <span data-lang="en">Closest pair of points</span>
             </h2>
             <div data-lang="id">
-              <p>Di antara n titik pada bidang, cari dua titik dengan jarak Euclidean terkecil. Memeriksa semua pasangan membutuhkan Θ(n²) jarak. Divide and conquer menurunkannya menjadi Θ(n log n) jika titik sudah terurut menurut x dan menurut y.</p>
+              <p>Di antara banyak titik di peta, pasangan mana yang jaraknya paling dekat? Mengecek semua pasangan butuh Θ(n²) perhitungan jarak. Divide and Conquer membelah peta, menyelesaikan sisi kiri dan sisi kanan, lalu hanya memeriksa pita sempit di tengah. Setelah titik terurut, biayanya Θ(n log n).</p>
               <ol>
                 <li><strong>Divide.</strong> Belah pada x median dengan garis vertikal.</li>
                 <li><strong>Conquer.</strong> Cari pasangan terdekat di kiri dan di kanan. Basisnya paling banyak tiga titik.</li>
@@ -423,7 +450,7 @@
               <p>Pada animasi, garis biru adalah batas bagi dan pita biru adalah daerah yang masih perlu diperiksa. Sepasang titik merah adalah pasangan terbaik pada langkah itu.</p>
             </div>
             <div data-lang="en">
-              <p>Among n points in the plane, find the two with the smallest Euclidean distance. Checking every pair takes Θ(n²) distances. Divide and conquer brings that down to Θ(n log n) once the points are ordered by x and by y.</p>
+              <p>Among many points on a map, which pair is closest? Checking every pair takes Θ(n²) distance calculations. Divide and Conquer splits the map, solves the left side and the right side, then checks only a narrow strip in the middle. Once the points are ordered, the cost is Θ(n log n).</p>
               <ol>
                 <li><strong>Divide.</strong> Split at the median x with a vertical line.</li>
                 <li><strong>Conquer.</strong> Find the closest pair on the left and on the right. The base case has at most three points.</li>
@@ -432,6 +459,16 @@
               <p class="formula">T(n) = 2T(n/2) + O(n) = Θ(n log n)</p>
               <p>In the animation the blue line is the cut and the blue band is the region that still has to be checked. The coral pair is the best pair at that step.</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Dua menara yang saling mengganggu</span><span data-lang="en">Two towers that interfere</span></h3>
+              <p data-lang="id">Sebuah operator punya 6 menara. Dua menara yang terlalu dekat saling mengganggu sinyal. Koordinat dalam kilometer: A(0, 0), B(5, 1), C(1, 1), D(8, 6), E(10, 9), F(4, 8).</p>
+              <p data-lang="en">An operator has 6 towers. Two towers that stand too close interfere with each other. Coordinates in kilometers: A(0, 0), B(5, 1), C(1, 1), D(8, 6), E(10, 9), F(4, 8).</p>
+              <div class="walk" data-lang="id">A ke C = √(1² + 1²) = √2 ≈ 1,4 km → pasangan terdekat<br>D ke E = √13 ≈ 3,6 km<br>B ke C = 4 km</div>
+              <div class="walk" data-lang="en">A to C = √(1² + 1²) = √2 ≈ 1.4 km → closest pair<br>D to E = √13 ≈ 3.6 km<br>B to C = 4 km</div>
+              <p data-lang="id">Enam menara hanya punya 15 pasangan, jadi masih bisa dicek satu per satu. Seribu menara punya hampir setengah juta pasangan. Divide and Conquer membelah peta di tengah, mencari yang terdekat di kiri dan di kanan, lalu hanya memeriksa pita di sekitar garis tengah. Pertanyaan yang sama: dua kota terdekat untuk rute bus baru.</p>
+              <p data-lang="en">Six towers make only 15 pairs, so checking them one by one is still fine. A thousand towers make almost half a million pairs. Divide and Conquer splits the map down the middle, finds the closest pair on the left and on the right, then checks only the strip around the cutting line. The same question is which two cities should get a new bus route.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="closest">
             <div class="stage-bar">
@@ -483,13 +520,13 @@
           <span data-lang="en">Decrease and Conquer</span>
         </h2>
         <div class="prose" data-lang="id">
-          <p><strong>Decrease and conquer</strong> (kurangi dan taklukkan) menyelesaikan masukan berukuran n dengan menguranginya menjadi <em>satu</em> subpersoalan yang lebih kecil, lalu memakai jawaban subpersoalan itu untuk menjawab persoalan semula. Tidak ada dua cabang yang dikerjakan sendiri-sendiri, dan biasanya tidak ada langkah gabung yang berat.</p>
+          <p><strong>Decrease and Conquer</strong> mengecilkan persoalan sampai tersisa satu bagian saja, lalu memakai jawaban bagian itu. Tidak ada dua cabang yang dikerjakan bersamaan, dan biasanya tidak ada penggabungan yang berat.</p>
           <p>Relasinya hanya memuat satu T di ruas kanan. Bentuknya bergantung pada cara ukurannya menyusut:</p>
           <p class="formula">T(n) = T(n − c) + f(n) &nbsp; atau &nbsp; T(n) = T(n/b) + f(n)</p>
           <p>Varian ketiga, variable-size decrease, tidak punya rumus n−c atau n/b yang tetap: besar potongannya bergantung pada data, seperti sisa pembagian pada algoritma Euclid.</p>
         </div>
         <div class="prose" data-lang="en">
-          <p><strong>Decrease and conquer</strong> solves an input of size n by reducing it to <em>one</em> smaller subproblem, then using that answer to answer the original problem. Two branches are not solved separately, and there is usually no expensive combine step.</p>
+          <p><strong>Decrease and Conquer</strong> shrinks a problem until only one smaller piece is left, then uses that answer. Two branches are not solved at the same time, and there is usually no heavy combine step.</p>
           <p>The recurrence has only one T on the right-hand side. Its shape depends on how the size shrinks:</p>
           <p class="formula">T(n) = T(n − c) + f(n) &nbsp; or &nbsp; T(n) = T(n/b) + f(n)</p>
           <p>The third variant, variable-size decrease, has no fixed n−c or n/b: the amount removed depends on the data, as the remainder does in Euclid’s algorithm.</p>
@@ -595,7 +632,7 @@
               <span data-lang="en">Decrease by a constant factor</span>
             </h2>
             <div data-lang="id">
-              <p>Binary search mencari satu nilai pada array terurut. Domain dibagi dua, tetapi hanya satu sisi yang mungkin memuat nilai itu, jadi hanya satu panggilan yang dijalankan. Membagi dua di sini bukan divide and conquer.</p>
+              <p>Binary search mencari satu nilai di daftar yang sudah urut, seperti membuka kamus dari tengah. Daftar dipotong dua, tetapi hanya satu sisi yang dilanjutkan. Karena itu ini Decrease and Conquer, bukan Divide and Conquer.</p>
               <ol>
                 <li><strong>Decrease.</strong> Bandingkan target dengan elemen tengah, lalu buang setengah yang mustahil. Sisa pencarian berukuran sekitar n/2.</li>
                 <li><strong>Conquer.</strong> Lanjutkan pencarian pada setengah itu. Basisnya: elemen ketemu, atau jendela habis.</li>
@@ -604,7 +641,7 @@
               <p>Perpangkatan x<sup>n</sup> = (x<sup>⌊n/2⌋</sup>)<sup>2</sup> adalah contoh lain dari varian yang sama: satu subpersoalan, lalu jawaban dikuadratkan. Dua panggilan rekursif yang menghitung pangkat yang sama akan mengubah a dari 1 menjadi 2 dan membuat biayanya Θ(n), bukan Θ(log n).</p>
             </div>
             <div data-lang="en">
-              <p>Binary search looks for one value in a sorted array. The domain is cut in half, but only one side can contain the value, so only one call runs. Cutting in half is not divide and conquer here.</p>
+              <p>Binary search looks up one value in a list that is already in order, the way you open a dictionary in the middle. The list is cut in half, but only one side is continued. That makes it Decrease and Conquer, not Divide and Conquer.</p>
               <ol>
                 <li><strong>Decrease.</strong> Compare the target with the middle element, then drop the impossible half. The remaining search has size about n/2.</li>
                 <li><strong>Conquer.</strong> Continue the search in that half. The base case is a hit, or an empty window.</li>
@@ -612,6 +649,16 @@
               <p class="formula">T(n) = T(n/2) + Θ(1) = Θ(log n)</p>
               <p>Exponentiation x<sup>n</sup> = (x<sup>⌊n/2⌋</sup>)<sup>2</sup> is the other standard example of this variant: one subproblem, then the answer is squared. Two recursive calls that compute the same power change a from 1 to 2 and make the cost Θ(n) instead of Θ(log n).</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Mencari nomor absen</span><span data-lang="en">Finding a student number</span></h3>
+              <p data-lang="id">Buku absen sudah urut: 4, 11, 18, 23, 31, 42, 55, 67, 80. Guru mencari siswa nomor 42. Membuka dari awal berarti melihat 4, 11, 18, 23, 31, baru kemudian 42 — enam kali lihat.</p>
+              <p data-lang="en">The roll book is already in order: 4, 11, 18, 23, 31, 42, 55, 67, 80. A teacher is looking for student 42. Starting at the beginning means reading 4, 11, 18, 23, 31, and only then 42 — six looks.</p>
+              <div class="walk" data-lang="id">1. Tengah seluruh daftar = 31. 42 lebih besar, buang kiri. Sisa: 42, 55, 67, 80<br>2. Tengah sisa = 55. 42 lebih kecil, buang kanan. Sisa: 42<br>3. 42 ketemu</div>
+              <div class="walk" data-lang="en">1. Middle of the whole list = 31. 42 is larger, drop the left. Left with: 42, 55, 67, 80<br>2. Middle of what remains = 55. 42 is smaller, drop the right. Left with: 42<br>3. 42 is found</div>
+              <p data-lang="id">Tiga kali lihat, bukan enam. Pada 1.000 siswa, cara ini sekitar 10 kali lihat, sedangkan mencari dari awal bisa sampai 1.000 kali. Daftar memang dipotong dua, tetapi hanya satu sisi yang dibaca. Itulah Decrease and Conquer.</p>
+              <p data-lang="en">Three looks, not six. With 1,000 students this takes about 10 looks, while starting from the front can take 1,000. The list is cut in half, but only one side is read. That is Decrease and Conquer.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="binary">
             <div class="stage-bar">
@@ -661,7 +708,7 @@
               <span data-lang="en">Decrease by a variable size</span>
             </h2>
             <div data-lang="id">
-              <p>Algoritma Euclid menghitung FPB(a, b). Setiap langkah hanya memanggil satu FPB yang lebih kecil, yaitu FPB(b, a mod b). Besar penyusutannya adalah sisa pembagian, dan sisa itu berubah-ubah mengikuti kedua bilangan.</p>
+              <p>Algoritma Euclid mencari FPB, yaitu bilangan terbesar yang habis membagi dua bilangan. Setiap langkah hanya menyisakan satu pasangan yang lebih kecil: sisa pembagian. Besar sisa itu berubah-ubah, jadi ini Decrease and Conquer.</p>
               <ol>
                 <li><strong>Decrease.</strong> Ganti (a, b) dengan (b, a mod b). Ukuran baru tidak bisa ditulis sebagai n−1 atau n/2 sebelum datanya dilihat.</li>
                 <li><strong>Conquer.</strong> Ulangi sampai sisa 0. Basisnya: FPB(a, 0) = a. Jawaban itu langsung menjadi FPB pasangan semula.</li>
@@ -670,7 +717,7 @@
               <p>Versi yang mengurangi berulang, gcd(a, b) = gcd(a−b, b) bila a &gt; b, adalah decrease by a constant pada persoalan yang sama dan biayanya Θ(max(a, b)). Euclid jauh lebih singkat. Perbandingannya ada di laboratorium, percobaan Euclid. Pasangan Fibonacci, seperti 55 dan 34, adalah kasus yang langkahnya paling banyak untuk Euclid, dan tetap hanya beberapa sisa.</p>
             </div>
             <div data-lang="en">
-              <p>Euclid’s algorithm computes gcd(a, b). Each step makes one smaller call, gcd(b, a mod b). The amount of the reduction is the remainder, and that remainder changes with the two numbers.</p>
+              <p>Euclid’s algorithm finds the GCD, the largest integer that divides both numbers. Each step leaves only one smaller pair: the remainder of the division. That remainder changes from step to step, so this is Decrease and Conquer.</p>
               <ol>
                 <li><strong>Decrease.</strong> Replace (a, b) with (b, a mod b). The new size cannot be written as n−1 or n/2 before the data is seen.</li>
                 <li><strong>Conquer.</strong> Repeat until the remainder is 0. The base case is gcd(a, 0) = a. That answer is already the gcd of the original pair.</li>
@@ -678,6 +725,16 @@
               <p class="formula">gcd(a, b) = gcd(b, a mod b)</p>
               <p>The version that subtracts repeatedly, gcd(a, b) = gcd(a−b, b) when a &gt; b, is decrease by a constant on the same problem and costs Θ(max(a, b)). Euclid is much shorter. The laboratory’s Euclid experiment compares them. A Fibonacci pair, such as 55 and 34, is a worst case for Euclid, and it is still only a few remainders.</p>
             </div>
+            <aside class="case">
+              <p class="case-label"><span data-lang="id">Studi kasus</span><span data-lang="en">Case study</span></p>
+              <h3><span data-lang="id">Memotong dua kayu tanpa sisa</span><span data-lang="en">Cutting two boards with nothing left over</span></h3>
+              <p data-lang="id">Seorang tukang punya kayu 48 cm dan 18 cm. Ia ingin memotong keduanya menjadi potongan yang sama panjang, sepanjang mungkin, tanpa sisa. Panjang itu adalah FPB(48, 18).</p>
+              <p data-lang="en">A carpenter has boards of 48 cm and 18 cm. Both should be cut into pieces of the same length, as long as possible, with nothing left over. That length is gcd(48, 18).</p>
+              <div class="walk" data-lang="id">48 ÷ 18 = 2, sisa 12 → lanjut (18, 12)<br>18 ÷ 12 = 1, sisa 6 → lanjut (12, 6)<br>12 ÷ 6 = 2, sisa 0 → berhenti. FPB = 6</div>
+              <div class="walk" data-lang="en">48 ÷ 18 = 2, remainder 12 → continue with (18, 12)<br>18 ÷ 12 = 1, remainder 6 → continue with (12, 6)<br>12 ÷ 6 = 2, remainder 0 → stop. GCD = 6</div>
+              <p data-lang="id">Potongan terpanjang adalah 6 cm. Kayu 48 cm menjadi 8 potong, kayu 18 cm menjadi 3 potong. Setiap langkah hanya satu pasangan baru, dan yang dibuang adalah sisa — tidak selalu 1, tidak selalu setengah. Itu Decrease and Conquer. Contoh lain: pecahan 48/18 disederhanakan menjadi 8/3 karena pembilang dan penyebut dibagi 6. Mengurangi terus (48−18, 30−18, …) tetap benar, tetapi langkahnya jauh lebih banyak.</p>
+              <p data-lang="en">The longest piece is 6 cm. The 48 cm board becomes 8 pieces and the 18 cm board becomes 3. Each step keeps a single new pair, and what is removed is a remainder — not always 1, and not always half. That is Decrease and Conquer. The same number simplifies the fraction 48/18 to 8/3, because both parts are divided by 6. Subtracting over and over (48−18, 30−18, …) is still correct, but it takes many more steps.</p>
+            </aside>
           </div>
           <div class="stage" data-studio="gcd">
             <div class="stage-bar">
@@ -730,11 +787,11 @@
         </h2>
         <div class="prose" data-lang="id">
           <p>Perbedaannya bukan pada kata “rekursif”, melainkan pada <strong>berapa subpersoalan yang benar-benar diselesaikan</strong> dan <strong>bagaimana ukurannya menyusut</strong>.</p>
-          <p>Divide and conquer selalu menumbuhkan pohon: sedikitnya dua cabang pada setiap simpul dalam. Decrease and conquer (kurangi dan taklukkan) hanya menyisakan satu subpersoalan, sehingga rekursinya berbentuk rantai.</p>
+          <p>Divide and Conquer selalu menumbuhkan pohon: sedikitnya dua cabang pada setiap simpul dalam. Decrease and Conquer hanya menyisakan satu bagian, sehingga langkahnya berbentuk rantai.</p>
         </div>
         <div class="prose" data-lang="en">
           <p>The difference is not the word “recursive”. It is <strong>how many subproblems are actually solved</strong> and <strong>how their size shrinks</strong>.</p>
-          <p>Divide and conquer always grows a tree: at least two branches at every internal node. Decrease and conquer leaves only one subproblem, so the recursion is a chain.</p>
+          <p>Divide and Conquer always grows a tree: at least two branches at every internal node. Decrease and Conquer leaves only one piece, so the steps form a chain.</p>
         </div>
 
         <div class="tree-grid">
@@ -1034,7 +1091,7 @@
           <p data-lang="en">Merge sort (divide and conquer, Θ(n log n)) against insertion sort (decrease by a constant, Θ(n²)). On a linear scale, insertion sort dominates the axis because the time ratio grows like n² / (n log n).</p>
         </div>
         <div class="expl" data-exp-panel="hull">
-          <p data-lang="id">Hull bagi-dan-taklukkan (Θ(n log n)) dibanding Jarvis march (Θ(nh)). Titik dibangkitkan pada lingkaran sehingga setiap titik adalah titik hull dan h = n. Di dalam persegi, h biasanya kecil dan Jarvis bisa terlihat cepat; distribusi masukan adalah bagian dari analisis. Pada n kecil Jarvis masih bisa menang karena overhead rekursi; kurva Θ(n²) menyusul saat n membesar.</p>
+          <p data-lang="id">Hull Divide and Conquer (Θ(n log n)) dibanding Jarvis march (Θ(nh)). Titik dibangkitkan pada lingkaran sehingga setiap titik adalah titik hull dan h = n. Di dalam persegi, h biasanya kecil dan Jarvis bisa terlihat cepat; distribusi masukan adalah bagian dari analisis. Pada n kecil Jarvis masih bisa menang karena overhead rekursi; kurva Θ(n²) menyusul saat n membesar.</p>
           <p data-lang="en">Divide-and-conquer hull (Θ(n log n)) against Jarvis march (Θ(nh)). Points are generated on a circle so every point is a hull vertex and h = n. Inside a square, h is usually small and Jarvis can look fast; the input distribution is part of the analysis. For small n Jarvis can still win because of recursion overhead; the Θ(n²) curve takes over as n grows.</p>
         </div>
         <div class="expl" data-exp-panel="minmax">
@@ -1050,7 +1107,7 @@
           <p data-lang="en">Euclid (decrease by a variable size) against gcd by repeated subtraction (decrease by a constant) on the pair (n, n−1). Subtraction takes Θ(n) steps. Euclid’s remainder finishes in a handful of steps, because the amount removed is not fixed.</p>
         </div>
         <div class="expl" data-exp-panel="closest">
-          <p data-lang="id">Closest pair bagi-dan-taklukkan (Θ(n log n)) dibanding pemeriksaan semua pasangan (Θ(n²)). Pada n kecil, dua loop bisa lebih cepat. Kurva kuadratik kemudian menanjak lebih curam dan menyusul, karena dua subpersoalan plus pita linier tumbuh lebih pelan.</p>
+          <p data-lang="id">Closest pair Divide and Conquer (Θ(n log n)) dibanding pemeriksaan semua pasangan (Θ(n²)). Pada n kecil, dua loop bisa lebih cepat. Kurva kuadratik kemudian menanjak lebih curam dan menyusul, karena dua bagian plus pita di tengah tumbuh lebih pelan.</p>
           <p data-lang="en">Divide-and-conquer closest pair (Θ(n log n)) against checking every pair (Θ(n²)). For small n the double loop can be faster. The quadratic curve then climbs more steeply and takes over, because two subproblems plus a linear strip grow more slowly.</p>
         </div>
 
