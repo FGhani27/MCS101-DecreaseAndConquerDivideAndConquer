@@ -63,7 +63,7 @@
       "sort.base": "Insertion sort",
       "sort.dcTheory": "Θ(n log n) terskala",
       "sort.baseTheory": "Θ(n²) terskala",
-      "hull.dc": "Hull bagi-dan-taklukkan",
+      "hull.dc": "Hull Divide and Conquer",
       "hull.base": "Jarvis march",
       "hull.dcTheory": "Θ(n log n) terskala",
       "hull.baseTheory": "Θ(n²) terskala",

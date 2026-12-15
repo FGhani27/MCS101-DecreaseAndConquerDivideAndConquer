@@ -181,6 +181,32 @@ h3 { font-size: 1.15rem; }
   border-radius: 0 12px 12px 0;
   margin: 16px 0;
 }
+.case {
+  margin-top: 16px;
+  padding: 14px 16px 6px;
+  border-radius: 14px;
+  background: var(--mark);
+  border: 1px solid var(--line);
+}
+.case-label {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.case h3 { font-size: 1.05rem; }
+.case p:last-child { margin-bottom: 12px; }
+.walk {
+  font-family: ui-monospace, "Cascadia Code", "Segoe UI Mono", Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  background: var(--bg-elev);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 8px 0 12px;
+}
 .steps, .tree-grid, .work-grid {
   display: grid;
   gap: 14px;
