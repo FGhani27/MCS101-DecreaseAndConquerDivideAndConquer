@@ -266,7 +266,8 @@ select {
   border-radius: 8px;
   padding: 4px 8px;
 }
-.caption { margin: 8px 0 0; min-height: 3.2em; }
+.caption { margin: 8px 0 0; min-height: 4.4em; }
+.hint { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
 .step-no { margin: 8px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.82rem; white-space: nowrap; }
 .swatches, .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; list-style: none; padding: 0; margin: 8px 0 0; color: var(--muted); font-size: 0.82rem; }
 .swatches li, .legend li { display: inline-flex; align-items: center; gap: 6px; }
