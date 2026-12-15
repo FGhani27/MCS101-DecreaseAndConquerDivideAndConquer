@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Divide and Conquer dan Decrease and Conquer</title>
-  <meta name="description" content="Animasi dan simulasi waktu untuk Divide and Conquer: pengurutan, convex hull, minimum-maksimum, dan closest pair, dibanding Decrease and Conquer.">
+  <meta name="description" content="Animasi dan simulasi waktu untuk Divide and Conquer: merge sort, convex hull, min–max, dan closest pair, dibanding Decrease and Conquer.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script>
@@ -154,7 +154,7 @@
               <span data-lang="id">Bagi</span>
               <span data-lang="en">Divide</span>
             </h3>
-            <p data-lang="id">Pecah masukan menjadi dua atau lebih bagian yang lebih kecil. Merge sort dan pasangan terdekat membelah di tengah. Selubung cembung memisahkan titik menurut koordinat x.</p>
+            <p data-lang="id">Pecah masukan menjadi dua atau lebih bagian yang lebih kecil. Merge sort dan closest pair membelah di tengah. Convex hull memisahkan titik menurut koordinat x.</p>
             <p data-lang="en">Split the input into two or more smaller pieces. Merge sort and closest pair cut at the middle. Convex hull separates points by x-coordinate.</p>
           </article>
           <article class="step">
@@ -191,19 +191,16 @@
           <span data-lang="en">Each figure can be played, stepped, or shuffled. The caption under the canvas follows the step on screen.</span>
         </p>
         <nav class="subnav" aria-label="Penerapan">
-          <a href="#pengurutan"><span data-lang="id">Pengurutan</span><span data-lang="en">Sorting</span></a>
-          <a href="#hull"><span data-lang="id">Selubung cembung</span><span data-lang="en">Convex hull</span></a>
-          <a href="#minmax"><span data-lang="id">Minimum–maksimum</span><span data-lang="en">Minimum–maximum</span></a>
-          <a href="#closest"><span data-lang="id">Pasangan terdekat</span><span data-lang="en">Closest pair</span></a>
+          <a href="#pengurutan">Merge sort</a>
+          <a href="#hull">Convex hull</a>
+          <a href="#minmax">Min–max</a>
+          <a href="#closest">Closest pair</a>
         </nav>
 
         <article class="studio" id="pengurutan">
           <div class="studio-copy">
             <p class="kicker">03.1</p>
-            <h2>
-              <span data-lang="id">Pengurutan: merge sort</span>
-              <span data-lang="en">Sorting: merge sort</span>
-            </h2>
+            <h2>Merge sort</h2>
             <div data-lang="id">
               <p>Bayangkan mengurutkan tumpukan kartu. Merge sort membelah tumpukan menjadi dua, mengurutkan kiri dan kanan sendiri-sendiri, lalu menggabungkannya. Dari depan kedua tumpukan, selalu ambil kartu yang lebih kecil.</p>
               <ol>
@@ -279,10 +276,7 @@
         <article class="studio" id="hull">
           <div class="studio-copy">
             <p class="kicker">03.2</p>
-            <h2>
-              <span data-lang="id">Selubung cembung</span>
-              <span data-lang="en">Convex hull</span>
-            </h2>
+            <h2>Convex hull</h2>
             <div data-lang="id">
               <p>Convex hull adalah pagar terluar yang mengurung semua titik, seperti karet gelang yang direntangkan mengelilingi paku. Pagar itu tidak melekuk ke dalam. Algoritma Divide and Conquer menghitungnya setelah titik diurutkan dari kiri ke kanan.</p>
               <ol>
@@ -358,10 +352,7 @@
         <article class="studio" id="minmax">
           <div class="studio-copy">
             <p class="kicker">03.3</p>
-            <h2>
-              <span data-lang="id">Minimum dan maksimum</span>
-              <span data-lang="en">Minimum and maximum</span>
-            </h2>
+            <h2>Min–max</h2>
             <div data-lang="id">
               <p>Kalau yang dicari hanya angka terkecil, cukup bandingkan satu per satu. Kalau angka terkecil dan terbesar dicari bersama, Divide and Conquer memecah daftar lalu membandingkan hasil kedua bagian. Cara ini lebih hemat perbandingan daripada memeriksa daftar dua kali.</p>
               <ol>
@@ -396,8 +387,8 @@
           <div class="stage" data-studio="minmax">
             <div class="stage-bar">
               <span class="figure-label">
-                <span data-lang="id">Gambar 3 · Min dan max</span>
-                <span data-lang="en">Figure 3 · Min and max</span>
+                <span data-lang="id">Gambar 3 · Min–max</span>
+                <span data-lang="en">Figure 3 · Min–max</span>
               </span>
               <label>
                 <span data-lang="id">Ukuran</span>
@@ -409,7 +400,7 @@
               </label>
             </div>
             <div class="canvas-frame">
-              <canvas data-label-id="Animasi minimum dan maksimum" data-label-en="Minimum and maximum animation"></canvas>
+              <canvas data-label-id="Animasi min–max" data-label-en="Min–max animation"></canvas>
             </div>
             <div class="controls">
               <button type="button" data-act="shuffle"><span data-lang="id">Acak</span><span data-lang="en">Shuffle</span></button>
@@ -435,10 +426,7 @@
         <article class="studio" id="closest">
           <div class="studio-copy">
             <p class="kicker">03.4</p>
-            <h2>
-              <span data-lang="id">Pasangan titik terdekat</span>
-              <span data-lang="en">Closest pair of points</span>
-            </h2>
+            <h2>Closest pair</h2>
             <div data-lang="id">
               <p>Di antara banyak titik di peta, pasangan mana yang jaraknya paling dekat? Mengecek semua pasangan butuh Θ(n²) perhitungan jarak. Divide and Conquer membelah peta, menyelesaikan sisi kiri dan sisi kanan, lalu hanya memeriksa pita sempit di tengah. Setelah titik terurut, biayanya Θ(n log n).</p>
               <ol>
@@ -487,7 +475,7 @@
               </label>
             </div>
             <div class="canvas-frame">
-              <canvas data-label-id="Animasi pasangan terdekat" data-label-en="Closest pair animation"></canvas>
+              <canvas data-label-id="Animasi closest pair" data-label-en="Closest pair animation"></canvas>
             </div>
             <div class="controls">
               <button type="button" data-act="shuffle"><span data-lang="id">Acak</span><span data-lang="en">Shuffle</span></button>

@@ -20,9 +20,9 @@ Indonesian is the default. The **EN** / **ID** control at the top right switches
 2. **Tiga langkah.** Divide, conquer, combine.
 3. **Empat penerapan Divide and Conquer**, masing-masing dengan animasi langkah dan studi kasus:
    - Merge sort — `T(n) = 2T(n/2) + Θ(n) = Θ(n log n)`
-   - Convex hull (selubung cembung) — dua hull digabung lewat garis singgung atas dan bawah, total `Θ(n log n)`
-   - Minimum dan maksimum — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, dan untuk `n = 2^k` tepat `3n/2 − 2` perbandingan
-   - Closest pair (pasangan terdekat) — `T(n) = 2T(n/2) + O(n) = Θ(n log n)` setelah titik terurut
+   - Convex hull — dua hull digabung lewat garis singgung atas dan bawah, total `Θ(n log n)`
+   - Min–max — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, dan untuk `n = 2^k` tepat `3n/2 − 2` perbandingan
+   - Closest pair — `T(n) = 2T(n/2) + O(n) = Θ(n log n)` setelah titik terurut
 4. **Decrease and Conquer.** Definisi, dua tahap (**decrease** lalu **conquer**), dan tiga varian dengan animasi. Binary search dan Euclid punya studi kasus:
    - Decrease by a constant — insertion sort, `T(n) = T(n−1) + Θ(n) = Θ(n²)` pada kasus terburuk
    - Decrease by a constant factor — binary search, `T(n) = T(n/2) + Θ(1) = Θ(log n)`; perpangkatan `x^n = (x^(⌊n/2⌋))^2` adalah contoh yang sama
@@ -36,7 +36,7 @@ Indonesian is the default. The **EN** / **ID** control at the top right switches
 3. **Four Divide and Conquer applications**, each with a step animation and a case study:
    - Merge sort — `T(n) = 2T(n/2) + Θ(n) = Θ(n log n)`
    - Convex hull — two hulls joined by an upper and a lower tangent, `Θ(n log n)` overall
-   - Minimum and maximum — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, and exactly `3n/2 − 2` comparisons when `n = 2^k`
+   - Min–max — `T(n) = 2T(n/2) + Θ(1) = Θ(n)`, and exactly `3n/2 − 2` comparisons when `n = 2^k`
    - Closest pair — `T(n) = 2T(n/2) + O(n) = Θ(n log n)` after the points are ordered
 4. **Decrease and Conquer.** The definition, the two stages (**decrease**, then **conquer**), and three variants with animations. Binary search and Euclid include a case study:
    - Decrease by a constant — insertion sort, `T(n) = T(n−1) + Θ(n) = Θ(n²)` in the worst case
